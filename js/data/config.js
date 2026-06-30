@@ -48,7 +48,7 @@ export const HERO = {
 export const TIMELINE = [
   { year: 2005, label: { en: "Abancay", es: "Abancay" } },
   { year: 2010, label: { en: "Move to Lima", es: "Mudanza a Lima" } },
-  { year: 2018, label: { en: "High school", es: "Secundaria" } },
+  { year: 2018, label: { en: "School & UNAC (14)", es: "Colegio y UNAC (14)" } },
   { year: 2021, label: { en: "Pre-university", es: "Preuniversitario" } },
   { year: 2022, label: { en: "UTEC", es: "UTEC" } },
   { year: 2023, label: { en: "Teaching", es: "Docencia" } },
@@ -86,8 +86,8 @@ export const CHAPTERS = [
     viz: "waveform", year: 2018, layout: "immersive",
     photos: [{ file: "band.jpeg", en: "With the band — a childhood dream revived.", es: "Con la banda — un sueño de infancia revivido." }],
   },
-  { // 6 Early university path
-    viz: "accel-path", year: 2021,
+  { // 6 Early university path — entered UNAC at 14
+    viz: "accel-path", year: 2018,
   },
   { // 7 UTEC — turning point
     viz: "decision-fork", year: 2022,

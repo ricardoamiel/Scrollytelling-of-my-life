@@ -34,9 +34,11 @@ Any static server works (`npx serve`, `php -S`, VS Code Live Server, …).
 - **Pinned vertical timeline** (left), **narrative** (center) and an
   **interactive D3 visualization** (right) per chapter. Collapses to a single
   column on small screens.
-- **Photography as storytelling**: per-chapter galleries, full-bleed immersive
-  chapters, parallax/zoom reveals and a click-to-zoom lightbox. Galleries are
-  omitted gracefully when a chapter has no photograph.
+- **Photography as storytelling**: per-chapter galleries with **3D tilt +
+  cursor parallax + a light-sweep sheen on hover**, full-bleed immersive
+  chapters that **pan with the mouse**, and a **navigable click-to-zoom
+  lightbox** (prev/next, counter, keyboard arrows, blurred backdrop). Galleries
+  are omitted gracefully when a chapter has no photograph.
 - **~20 bespoke D3 visualizations** — animated maps, force-directed networks,
   a publication tree, bubble packs, growth curves, an ETL flow, a skill
   constellation, A/B bars, milestone counters and more. Each one is chosen to

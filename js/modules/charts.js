@@ -289,7 +289,7 @@ function accelPath(stage, ctx) {
   const g = s.append("g");
   return { play() {
     g.selectAll("*").remove();
-    const steps = [ "Primaria", "↑ +1", "Secundaria", "ADUNI", "UNAC · Física" ];
+    const steps = [ "Primaria", "↑ +1", "Secundaria", "ADUNI", "UNAC · Física (14)" ];
     const baseY = H - 120, dx = (W - 80) / (steps.length - 1);
     const pts = steps.map((_, i) => [40 + i * dx, baseY - (i === 1 ? 80 : 0)]);
     const line = d3.line().curve(d3.curveMonotoneX);
@@ -307,7 +307,7 @@ function accelPath(stage, ctx) {
       node.transition().delay(500 + i * 320).duration(500).style("opacity", 1);
     });
     g.append("text").attr("x", W / 2).attr("y", H - 18).attr("text-anchor", "middle").attr("class", "viz-mono").style("opacity", 0)
-      .text(ctx.i18n.lang === "es" ? "terminé el colegio a los 14" : "finished school at 14")
+      .text(ctx.i18n.lang === "es" ? "ingresé a la UNAC a los 14 · 2018" : "entered UNAC at 14 · 2018")
       .transition().delay(2200).duration(700).style("opacity", 1);
   }, retheme() {} };
 }

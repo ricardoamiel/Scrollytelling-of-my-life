@@ -8,6 +8,7 @@ import { Theme } from "./modules/theme.js";
 import { StoryDOM } from "./modules/dom.js";
 import { TimelineRail } from "./modules/timeline.js";
 import { createViz, heroConstellation } from "./modules/charts.js";
+import { initPhotoTilt, initImmersiveParallax, initLightbox } from "./modules/photos.js";
 import { TIMELINE, SKILLS, PUBLICATIONS } from "./data/config.js";
 import { $, $$, rafThrottle, clamp } from "./modules/utils.js";
 
@@ -134,20 +135,10 @@ import { $, $$, rafThrottle, clamp } from "./modules/utils.js";
   $("#theme-toggle").addEventListener("click", () => theme.toggle());
   // Colors cascade through CSS variables; SVG <animate> & loops keep running.
 
-  /* ── Lightbox ─────────────────────────────────────────────────────────── */
-  const lb = $("#lightbox"), lbImg = $("#lightbox-img"), lbCap = $("#lightbox-cap");
-  document.addEventListener("click", (e) => {
-    const img = e.target.closest(".photo img, .immersive__bg img, .card__media img");
-    if (img) {
-      lbImg.src = img.src;
-      lbCap.textContent = (i18n.lang === "es" ? img.dataset.capEs : img.dataset.capEn) || img.alt || "";
-      lb.classList.add("is-open"); lb.setAttribute("aria-hidden", "false");
-    }
-  });
-  function closeLb() { lb.classList.remove("is-open"); lb.setAttribute("aria-hidden", "true"); }
-  lb.addEventListener("click", closeLb);
-  $("#lightbox-close").addEventListener("click", closeLb);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
+  /* ── Dynamic photography: hover tilt/parallax, immersive pan, lightbox ──── */
+  initPhotoTilt();
+  initImmersiveParallax();
+  initLightbox(i18n);
 
   /* Brand click → back to top */
   $("#brand").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));

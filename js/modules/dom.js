@@ -29,9 +29,11 @@ function galleryEl(photos, i18n) {
     const fig = el("figure", { class: "photo" });
     const img = el("img", { src: PHOTO_DIR + ph.file, alt: i18n.t(ph), loading: "lazy", decoding: "async" });
     const cap = el("figcaption", { class: "photo__cap", text: i18n.t(ph) });
+    const zoom = el("span", { class: "photo__zoom", "aria-hidden": "true",
+      html: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16" y1="16" x2="21" y2="21"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>' });
     cap.dataset.capEn = ph.en; cap.dataset.capEs = ph.es;
     img.dataset.capEn = ph.en; img.dataset.capEs = ph.es;
-    fig.append(img, cap);
+    fig.append(img, zoom, cap);
     g.appendChild(fig);
   });
   return g;
