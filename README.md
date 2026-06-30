@@ -60,7 +60,6 @@ Any static server works (`npx serve`, `php -S`, VS Code Live Server, …).
 index.html              # markup shell + control bar + lightbox
 css/style.css           # design system, theming, scrollytelling layout
 story_en.md / story_es.md   # narrative — the source of truth
-cv.tex                  # CV data that enriches the story
 assets/photos/          # real photographs
 js/
   main.js               # entry point: wires everything + scroll lifecycle
