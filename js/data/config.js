@@ -242,7 +242,7 @@ export const PROJECTS = [
     media: "calhacks-sign.jpg", title: "Chaski",
     sub: "Cal Hacks 13.0 · UC Berkeley", tags: ["Speech", "Quechua", "Health"],
     desc: { en: "A Quechua–Spanish medical interpreter for rural health workers.", es: "Un intérprete médico quechua–español para personal de salud rural." },
-    code: "https://github.com/Freddyx14/chaski",
+    code: "https://github.com/Freddyx14/chaski", video: "https://www.youtube.com/watch?v=snPZEKGgJEc", devpost: "https://devpost.com/software/chaski-re3b8c",
   },
   {
     media: "conectarte.jpeg", title: "ConectArte",
