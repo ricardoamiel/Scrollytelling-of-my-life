@@ -122,11 +122,15 @@ export class StoryDOM {
       </div>
       <div class="cards">${PROJECTS.map((p) => `
         <article class="card card--project reveal">
-          <div class="card__media"><img src="${PHOTO_DIR}${p.media}" alt="${p.title}" loading="lazy"/></div>
+          <div class="card__media"><img src="${p.media.includes("/") ? p.media : PHOTO_DIR + p.media}" alt="${p.title}" loading="lazy"/></div>
           <div class="card__title">${p.title}</div>
           <div class="card__sub">${p.sub}</div>
           <div class="card__desc" data-proj-desc>${i18n.t(p.desc)}</div>
           <div class="card__tags">${p.tags.map((t) => `<span class="card__tag">${t}</span>`).join("")}</div>
+          ${p.code ? `<div class="card__links">
+            <a href="${p.code}" target="_blank" rel="noopener" aria-label="${p.title} · GitHub"><span data-i18n="linkCode">${i18n.t(UI.linkCode)}</span> ↗</a>
+            ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener" aria-label="${p.title} · demo"><span data-i18n="linkLive">${i18n.t(UI.linkLive)}</span> ↗</a>` : ""}
+          </div>` : ""}
         </article>`).join("")}</div>`;
     this.root.appendChild(proj);
 
@@ -153,7 +157,6 @@ export class StoryDOM {
       <p class="closing__quote reveal" id="closing-quote"></p>
       <div class="closing__sign reveal" data-i18n="closingSign">${i18n.t(UI.closingSign)}</div>`;
     this.root.appendChild(closing);
-    this.root.appendChild(el("footer", { class: "footer", html: `<span data-i18n="footer">${i18n.t(UI.footer)}</span>` }));
 
     this.refreshClosing();
     return this;

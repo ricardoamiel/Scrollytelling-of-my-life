@@ -90,7 +90,7 @@ function arc(g, w, h, fromKey, toKey, { delay = 300, color = "var(--accent)" } =
     const node = g.append("g").attr("transform", `translate(${p[0]},${p[1]})`).style("opacity", 0);
     node.append("circle").attr("r", 16).style("fill", color).style("opacity", 0.14);
     node.append("circle").attr("r", 4.5).style("fill", color);
-    node.append("text").attr("y", -16).attr("text-anchor", "middle").attr("class", "viz-strong")
+    node.append("text").attr("y", 32).attr("text-anchor", "middle").attr("class", "viz-strong")
       .style("font-size", "13px").text(city.name);
     node.transition().delay(delay + i * 1200).duration(500).style("opacity", 1);
     node.select("circle").append("animate").attr("attributeName", "r").attr("values", "12;20;12")
@@ -247,11 +247,12 @@ function teachingSpread(stage, ctx) {
       });
     });
     const c = g.append("g");
+    c.append("circle").attr("r", 30).style("fill", "var(--bg)");
     c.append("circle").attr("r", 30).style("fill", "var(--accent)").style("opacity", 0.16);
     c.append("circle").attr("r", 30).attr("fill", "none").style("stroke", "var(--accent)").style("stroke-width", 2);
     c.append("circle").attr("r", 30).style("fill", "none").style("stroke", "var(--accent)").style("opacity", 0.5)
       .append("animate").attr("attributeName", "r").attr("values", "30;120").attr("dur", "2.6s").attr("repeatCount", "indefinite");
-    c.select(":nth-child(3)").style("opacity", 0.4);
+    c.select(":nth-child(4)").style("opacity", 0.4);
     c.append("text").attr("text-anchor", "middle").attr("y", 5).style("font-size", "22px").text("✺")
       .style("fill", "var(--accent)");
     g.append("text").attr("y", H / 2 - 24).attr("text-anchor", "middle").attr("class", "viz-mono").style("opacity", 0)
@@ -290,8 +291,8 @@ function accelPath(stage, ctx) {
   return { play() {
     g.selectAll("*").remove();
     const steps = [ "Primaria", "↑ +1", "Secundaria", "ADUNI", "UNAC · Física (14)" ];
-    const baseY = H - 120, dx = (W - 80) / (steps.length - 1);
-    const pts = steps.map((_, i) => [40 + i * dx, baseY - (i === 1 ? 80 : 0)]);
+    const baseY = H - 120, dx = (W - 150) / (steps.length - 1);
+    const pts = steps.map((_, i) => [75 + i * dx, baseY - (i === 1 ? 80 : 0)]);
     const line = d3.line().curve(d3.curveMonotoneX);
     const p = g.append("path").datum(pts).attr("d", line).attr("fill", "none")
       .style("stroke", "var(--accent)").style("stroke-width", 2.5);
@@ -322,7 +323,8 @@ function decisionFork(stage, ctx) {
     const start = [W / 2, H - 70];
     const cs = [W * 0.22, 90], ds = [W * 0.78, 90];
     const mk = (end, chosen, label) => {
-      const path = `M${start[0]},${start[1]} C${start[0]},${(start[1]+end[1])/2} ${end[0]},${(start[1]+end[1])/2} ${end[0]},${end[1]}`;
+      const R = chosen ? 30 : 22, foot = end[1] + R;
+      const path = `M${start[0]},${start[1]} C${start[0]},${(start[1]+end[1])/2} ${end[0]},${(start[1]+foot)/2} ${end[0]},${foot}`;
       const p = g.append("path").attr("d", path).attr("fill", "none")
         .style("stroke", chosen ? "var(--accent)" : "var(--border-strong)")
         .style("stroke-width", chosen ? 3 : 1.5).style("opacity", chosen ? 1 : 0.5)
@@ -331,9 +333,9 @@ function decisionFork(stage, ctx) {
       if (chosen) p.attr("stroke-dasharray", len).attr("stroke-dashoffset", len)
         .transition().delay(700).duration(1400).attr("stroke-dashoffset", 0);
       const node = g.append("g").attr("transform", `translate(${end[0]},${end[1]})`).style("opacity", 0);
-      node.append("circle").attr("r", chosen ? 30 : 22).style("fill", chosen ? "var(--accent)" : "var(--surface-2)")
+      node.append("circle").attr("r", chosen ? 30 : 22).style("fill", chosen ? "var(--accent)" : "var(--node)")
         .style("opacity", chosen ? 0.16 : 1).style("stroke", chosen ? "var(--accent)" : "var(--border-strong)").style("stroke-width", 2);
-      node.append("text").attr("text-anchor", "middle").attr("y", chosen ? 5 : 4).style("font-size", chosen ? "13px" : "12px")
+      node.append("text").attr("text-anchor", "middle").attr("y", -R - 12).style("font-size", chosen ? "14px" : "13px")
         .style("font-weight", chosen ? 600 : 400).style("fill", chosen ? "var(--accent)" : "var(--text-soft)").text(label);
       node.transition().delay(chosen ? 1900 : 400).duration(600).style("opacity", 1);
     };
@@ -342,7 +344,7 @@ function decisionFork(stage, ctx) {
       .text("UTEC");
     mk(cs, false, "Computer Science");
     mk(ds, true, "Data Science");
-    g.append("text").attr("x", ds[0]).attr("y", ds[1] - 40).attr("text-anchor", "middle").attr("class", "viz-mono")
+    g.append("text").attr("x", ds[0]).attr("y", ds[1] - 64).attr("text-anchor", "middle").attr("class", "viz-mono")
       .style("fill", "var(--accent)").style("opacity", 0)
       .text(es ? "1 semana antes" : "1 week before")
       .transition().delay(2400).duration(700).style("opacity", 1);
@@ -362,7 +364,7 @@ function forceNetwork(stage, ctx, nodes, links, centerLabel) {
       .style("stroke", "var(--border-strong)").style("stroke-width", 1).style("opacity", 0);
     const node = g.append("g").selectAll("g").data(ns).join("g").style("cursor", "pointer").style("opacity", 0);
     node.append("circle").attr("r", (d) => d.r)
-      .style("fill", (d) => d.core ? "var(--accent)" : "var(--surface-2)")
+      .style("fill", (d) => d.core ? "var(--accent)" : "var(--node)")
       .style("stroke", (d) => d.core ? "var(--accent)" : "var(--border-strong)").style("stroke-width", 1.5);
     node.append("text").attr("text-anchor", "middle").attr("y", (d) => d.r + 14).attr("class", "viz-label")
       .style("font-size", "11px").style("fill", (d) => d.core ? "var(--accent)" : "var(--text-soft)").text((d) => d.label);
@@ -371,10 +373,10 @@ function forceNetwork(stage, ctx, nodes, links, centerLabel) {
     node.transition().delay((_, i) => 300 + i * 60).duration(600).style("opacity", 1);
 
     sim = d3.forceSimulation(ns)
-      .force("link", d3.forceLink(ls).id((d) => d.id).distance((d) => d.dist || 90).strength(0.4))
-      .force("charge", d3.forceManyBody().strength(-260))
+      .force("link", d3.forceLink(ls).id((d) => d.id).distance((d) => d.dist || 140).strength(0.4))
+      .force("charge", d3.forceManyBody().strength(-420))
       .force("center", d3.forceCenter(W / 2, H / 2))
-      .force("collide", d3.forceCollide((d) => d.r + 18))
+      .force("collide", d3.forceCollide((d) => d.r + 34)) // leaves room for the label
       .on("tick", () => {
         link.attr("x1", (d) => d.source.x).attr("y1", (d) => d.source.y).attr("x2", (d) => d.target.x).attr("y2", (d) => d.target.y);
         node.attr("transform", (d) => `translate(${d.x},${d.y})`);
@@ -428,17 +430,18 @@ function etlPipeline(stage, ctx) {
     const y = H / 2;
     g.append("line").attr("x1", stages[0].x).attr("x2", stages[2].x).attr("y1", y).attr("y2", y)
       .style("stroke", "var(--border-strong)").style("stroke-width", 2);
+    const flow = g.append("g");
     stages.forEach((st, i) => {
       const node = g.append("g").attr("transform", `translate(${st.x},${y})`).style("opacity", 0);
       node.append("rect").attr("x", -46).attr("y", -30).attr("width", 92).attr("height", 60).attr("rx", 10)
-        .style("fill", "var(--surface-2)").style("stroke", "var(--accent)").style("stroke-width", 1.5);
+        .style("fill", "var(--node)").style("stroke", "var(--accent)").style("stroke-width", 1.5);
       node.append("text").attr("text-anchor", "middle").attr("y", 5).style("font-size", "13px").style("font-weight", 600)
         .style("fill", "var(--text)").text(st.l);
       node.transition().delay(300 + i * 300).duration(500).style("opacity", 1);
     });
     const x0 = stages[0].x, x1 = stages[2].x;
     const dots = d3.range(7).map((i) => ({ p: i / 7 }));
-    const sel = g.append("g").selectAll("circle").data(dots).join("circle").attr("r", 4).attr("cy", y)
+    const sel = flow.selectAll("circle").data(dots).join("circle").attr("r", 4).attr("cy", y)
       .style("fill", "var(--accent)");
     if (REDUCED) { sel.attr("cx", (d) => x0 + d.p * (x1 - x0)); }
     else {
@@ -649,7 +652,7 @@ function pubTree(stage, ctx) {
   const W = 620, H = 560, s = svg(stage, W, H), g = s.append("g");
   return { play() {
     g.selectAll("*").remove();
-    const root = { x: W / 2, y: 70 };
+    const root = { x: W / 2, y: 70 }, branches = g.append("g");
     g.append("circle").attr("cx", root.x).attr("cy", root.y).attr("r", 0)
       .style("fill", "var(--accent)").transition().duration(600).ease(d3.easeBackOut).attr("r", 9);
     g.append("text").attr("x", root.x).attr("y", root.y - 20).attr("text-anchor", "middle").attr("class", "viz-strong")
@@ -660,7 +663,7 @@ function pubTree(stage, ctx) {
       const x = 30 + bw * i + bw / 2, y = 230 + (i % 2) * 150;
       const published = p.status === "published";
       const path = `M${root.x},${root.y + 8} C${root.x},${(root.y + y) / 2} ${x},${(root.y + y) / 2} ${x},${y - 34}`;
-      const line = g.append("path").attr("d", path).attr("fill", "none")
+      const line = branches.append("path").attr("d", path).attr("fill", "none")
         .style("stroke", published ? "var(--accent)" : "var(--border-strong)").style("stroke-width", published ? 2.5 : 1.5)
         .style("stroke-dasharray", published ? "none" : "4 4");
       const len = line.node().getTotalLength();
@@ -668,11 +671,11 @@ function pubTree(stage, ctx) {
         .transition().delay(500 + i * 250).duration(900).attr("stroke-dashoffset", 0);
       const node = g.append("g").attr("transform", `translate(${x},${y})`).style("opacity", 0).style("cursor", "pointer");
       node.append("circle").attr("r", published ? 30 : 24)
-        .style("fill", published ? "var(--accent)" : "var(--surface-2)").style("opacity", published ? 1 : 1)
+        .style("fill", published ? "var(--accent)" : "var(--node)").style("opacity", published ? 1 : 1)
         .style("stroke", "var(--accent)").style("stroke-width", 1.5);
       node.append("text").attr("text-anchor", "middle").attr("y", 5).style("font-size", "15px").style("font-weight", 700)
         .style("fill", published ? "var(--bg)" : "var(--accent)").text(p.id);
-      node.append("text").attr("text-anchor", "middle").attr("y", (published ? 30 : 24) + 16).attr("class", "viz-label")
+      node.append("text").attr("text-anchor", "middle").attr("y", published ? 62 : 44).attr("class", "viz-label")
         .style("font-size", "10.5px").text(p.venue);
       node.on("mousemove", (ev) => showTip(`<strong>${p.id}</strong> · ${ctx.i18n.t(p.title)}`, ev)).on("mouseleave", hideTip);
       node.transition().delay(900 + i * 250).duration(600).style("opacity", 1);
@@ -728,12 +731,12 @@ function cvDetect(stage, ctx) {
       .style("stroke", "var(--border)").style("opacity", 0.6);
     g.append("circle").attr("cx", F.x + 18).attr("cy", F.y + 18).attr("r", 5).style("fill", "#e5484d")
       .append("animate").attr("attributeName", "opacity").attr("values", "1;0.2;1").attr("dur", "1.6s").attr("repeatCount", "indefinite");
-    g.append("text").attr("x", F.x + 30).attr("y", F.y + 22).attr("class", "viz-mono").style("font-size", "11px").text("CAM 03 · LIVE");
+    g.append("text").attr("x", F.x + 30).attr("y", F.y + 22).attr("class", "viz-mono no-halo").style("font-size", "11px").text("CAM 03 · LIVE");
     // restricted zone
-    const Z = { x: F.x + F.w * 0.62, y: F.y + 40, w: F.w * 0.33, h: F.h - 70 };
+    const Z = { x: F.x + F.w * 0.62, y: F.y + 30, w: F.w * 0.33, h: F.h - 60 };
     g.append("rect").attr("x", Z.x).attr("y", Z.y).attr("width", Z.w).attr("height", Z.h).attr("rx", 6)
       .style("fill", "var(--accent)").style("opacity", 0.07).style("stroke", "var(--accent)").style("stroke-dasharray", "6 5");
-    g.append("text").attr("x", Z.x + 8).attr("y", Z.y + 16).attr("class", "viz-mono").style("font-size", "10px")
+    g.append("text").attr("x", Z.x + 8).attr("y", Z.y + 16).attr("class", "viz-mono no-halo").style("font-size", "10px")
       .text(es ? "zona restringida" : "restricted zone");
     const people = d3.range(4).map((i) => ({ i, x: F.x + 60 + i * 95, y: F.y + 120 + (i % 2) * 90, vx: 0.35 + i * 0.12, ph: i * 1.7 }));
     const boxes = g.append("g");
@@ -782,7 +785,7 @@ function researchLines(stage, ctx) {
     const paths = ys.map((y, i) => {
       const p = g.append("path").attr("fill", "none").style("stroke", "var(--accent)")
         .style("stroke-width", 2.4).style("opacity", 0.4 + i * 0.2);
-      g.append("text").attr("x", 8).attr("y", y - 12).attr("class", "viz-label").style("font-size", "12px")
+      g.append("text").attr("x", 8).attr("y", y - 24 - i * 4).attr("class", "viz-label").style("font-size", "12px")
         .style("opacity", 0).text(labels[i]).transition().delay(600 + i * 250).duration(700).style("opacity", 1);
       g.append("circle").attr("r", 5).attr("cy", y).attr("cx", W - 24).style("fill", "var(--accent)");
       return { p, y };
@@ -845,7 +848,7 @@ function journeyLine(stage, ctx) {
       : ["Abancay","Mathematics","Music","Teaching","UTEC","Research","Publications","Today"];
     const pts = stops.map((_, i) => {
       const t = i / (stops.length - 1);
-      return [60 + t * (W - 120), H / 2 + Math.sin(t * Math.PI * 3) * (120 - t * 40) + (Math.random() - 0.5) * 30];
+      return [60 + t * (W - 120), H / 2 + Math.sin(t * Math.PI * 3) * (120 - t * 40)];
     });
     const line = d3.line().curve(d3.curveCatmullRom.alpha(0.6));
     const p = g.append("path").datum(pts).attr("d", line).attr("fill", "none")
@@ -857,7 +860,12 @@ function journeyLine(stage, ctx) {
       const node = g.append("g").attr("transform", `translate(${pt[0]},${pt[1]})`).style("opacity", 0);
       node.append("circle").attr("r", i === pts.length - 1 ? 7 : 4.5).style("fill", i === pts.length - 1 ? "var(--accent)" : "var(--bg)")
         .style("stroke", "var(--accent)").style("stroke-width", 2);
-      node.append("text").attr("y", i % 2 ? 22 : -14).attr("text-anchor", "middle").attr("class", "viz-label")
+      // put each label on the open side of the curve
+      const a = pts[i - 1] || pt, b = pts[i + 1] || pt, slope = (b[1] - a[1]) / (b[0] - a[0]);
+      const steep = Math.abs(slope) > 0.6 && i > 0 && i < pts.length - 1;
+      const up = steep ? slope > 0 : pt[1] <= (a[1] + b[1]) / 2;
+      node.append("text").attr("x", steep ? 11 : 0).attr("y", steep ? (up ? -6 : 14) : (up ? -14 : 24))
+        .attr("text-anchor", steep ? "start" : "middle").attr("class", "viz-label")
         .style("font-size", "11px").text(stops[i]);
       node.transition().delay(400 + (i / pts.length) * 2800).duration(500).style("opacity", 1);
     });
@@ -869,33 +877,86 @@ function journeyLine(stage, ctx) {
 
 /* ── Hero constellation (skills as a living star map) ─────────────────────── */
 export function heroConstellation(container, skills) {
-  const node = container;
-  const W = node.clientWidth || window.innerWidth, H = node.clientHeight || window.innerHeight;
-  const s = d3.select(node).append("svg").attr("width", "100%").attr("height", "100%").attr("viewBox", `0 0 ${W} ${H}`);
-  const g = s.append("g");
-  const nodes = skills.map((d) => ({ ...d, x: Math.random() * W, y: Math.random() * H }));
-  const links = [];
-  for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++)
-    if (nodes[i].group === nodes[j].group && Math.random() > 0.55) links.push({ source: i, target: j });
-  const link = g.append("g").selectAll("line").data(links).join("line").style("stroke", "var(--accent)").style("opacity", 0.12);
-  const nsel = g.append("g").selectAll("g").data(nodes).join("g").style("cursor", "default");
-  nsel.append("circle").attr("r", (d) => d.w * 1.7).style("fill", "var(--accent)").style("opacity", (d) => 0.3 + d.w * 0.1);
-  nsel.append("text").attr("x", (d) => d.w * 1.7 + 5).attr("y", 4).style("font-size", (d) => `${9 + d.w * 1.6}px`)
-    .style("font-family", "var(--font-mono)").style("fill", "var(--text-soft)").style("opacity", 0.55).text((d) => d.name);
-  const sim = d3.forceSimulation(nodes)
-    .force("link", d3.forceLink(links).distance(70).strength(0.05))
-    .force("charge", d3.forceManyBody().strength(-40))
-    .force("center", d3.forceCenter(W / 2, H / 2))
-    .force("collide", d3.forceCollide((d) => d.w * 2 + 30))
-    .alphaDecay(0.012)
-    .on("tick", () => {
-      nodes.forEach((d) => { d.x = Math.max(40, Math.min(W - 40, d.x)); d.y = Math.max(40, Math.min(H - 40, d.y)); });
-      link.attr("x1", (d) => d.source.x).attr("y1", (d) => d.source.y).attr("x2", (d) => d.target.x).attr("y2", (d) => d.target.y);
-      nsel.attr("transform", (d) => `translate(${d.x},${d.y})`);
+  const root = d3.select(container).append("svg").attr("width", "100%").attr("height", "100%");
+  const hero = container.parentElement;
+  let timer;
+
+  /* Everything the words must stay clear of, in container coordinates */
+  function obstacles(pad) {
+    const o = container.getBoundingClientRect();
+    const box = (r, dy = o.top) => ({ l: r.left - o.left - pad, r: r.right - o.left + pad, t: r.top - dy - pad, b: r.bottom - dy + pad });
+    const out = [];
+    hero.querySelectorAll(".hero__photo, .hero__tagline, .hero__stat").forEach((e) => out.push(box(e.getBoundingClientRect())));
+    hero.querySelectorAll(".hero__name .ln").forEach((e) => {
+      const q = document.createRange(); q.selectNodeContents(e.firstElementChild || e);
+      const w = q.getBoundingClientRect(), v = e.getBoundingClientRect();
+      out.push(box({ left: w.left, right: w.right, top: v.top, bottom: v.bottom }));
     });
-  // keep it gently alive (skip perpetual motion under reduced-motion)
-  if (REDUCED) { sim.alphaDecay(0.2); }
-  else { setInterval(() => sim.alphaTarget(0.04).restart(), 5200); }
+    document.querySelectorAll(".topbar__controls, #scroll-hint").forEach((e) => out.push(box(e.getBoundingClientRect(), 0)));
+    return out;
+  }
+
+  function layout() {
+    timer?.stop();
+    root.selectAll("*").remove();
+    const W = container.clientWidth, H = container.clientHeight;
+    if (!W || !H) return;
+    const small = W < 700, edge = small ? 10 : 26, blocks = obstacles(small ? 10 : 24);
+    const g = root.attr("viewBox", `0 0 ${W} ${H}`).append("g");
+    const gl = g.append("g"), gn = g.append("g");
+    const hits = (p, q, m = 0) => p.l < q.r + m && p.r > q.l - m && p.t < q.b + m && p.b > q.t - m;
+    const placed = [];
+
+    [...skills].sort((p, q) => q.w - p.w).forEach((d) => {
+      const r = d.w * 1.7, fs = (small ? 8 : 9) + d.w * 1.6;
+      const n = gn.append("g");
+      n.append("circle").attr("r", r).style("fill", "var(--accent)").style("opacity", 0.3 + d.w * 0.1);
+      const tx = n.append("text").attr("x", r + 5).attr("y", fs * 0.35).style("font-size", `${fs}px`)
+        .style("fill", "var(--text-soft)").style("opacity", 0.6).text(d.name);
+      const w = r + 5 + tx.node().getComputedTextLength();
+      const kin = placed.filter((q) => q.group === d.group);
+      let best = null, bestScore = Infinity;
+      for (let k = 0; k < 260; k++) {
+        const x = edge + r + Math.random() * (W - 2 * edge - r - w), y = edge + fs + Math.random() * (H - 2 * edge - 2 * fs);
+        const bb = { l: x - r - 4, r: x + w + 4, t: y - fs * 0.7 - 4, b: y + fs * 0.7 + 4 };
+        if (blocks.some((q) => hits(bb, q)) || placed.some((q) => hits(bb, q.bb, small ? 6 : 16))) continue;
+        const near = kin.length ? Math.min(...kin.map((q) => Math.hypot(q.x - x, q.y - y))) : 0;
+        const crowd = placed.length ? Math.min(...placed.map((q) => Math.hypot(q.x - x, q.y - y))) : 999;
+        // research and life on the left, code and data on the right
+        const wrongSide = !small && (d.group % 2 ? x + w > W / 2 : x < W / 2);
+        const score = (wrongSide ? 400 : 0) + Math.abs(near - 130) - Math.min(crowd, 170);
+        if (score < bestScore) { bestScore = score; best = { x, y, bb }; }
+      }
+      if (!best) { n.remove(); return; } // no free spot: leave it out rather than cover the text
+      placed.push({ ...d, ...best, n, ph: Math.random() * 6.28 });
+    });
+
+    /* Link neighbours of the same group, only where the line crosses nothing */
+    const clear = (p, q) => d3.range(0.04, 0.97, 0.03).every((t) => {
+      const x = p.x + (q.x - p.x) * t, y = p.y + (q.y - p.y) * t, pt = { l: x, r: x, t: y, b: y };
+      return !blocks.some((z) => hits(pt, z)) && !placed.some((z) => z !== p && z !== q && hits(pt, z.bb))
+        && !(t > 0.1 && hits(pt, q.bb) && q.x < x - 8) && !(t < 0.9 && hits(pt, p.bb) && p.x < x - 8);
+    });
+    const links = [];
+    placed.forEach((p, i) => placed.slice(i + 1).forEach((q) => {
+      if (p.group === q.group && Math.hypot(p.x - q.x, p.y - q.y) < 260 && clear(p, q))
+        links.push({ p, q, el: gl.append("line").style("stroke", "var(--accent)").style("opacity", 0.16) });
+    }));
+
+    const draw = (t) => {
+      placed.forEach((p) => { p.dx = Math.sin(t / 2600 + p.ph) * 3; p.dy = Math.cos(t / 3100 + p.ph) * 3; p.n.attr("transform", `translate(${p.x + p.dx},${p.y + p.dy})`); });
+      links.forEach(({ p, q, el }) => el.attr("x1", p.x + p.dx).attr("y1", p.y + p.dy).attr("x2", q.x + q.dx).attr("y2", q.y + q.dy));
+    };
+    draw(0);
+    if (!REDUCED) timer = d3.timer((t) => { if (window.scrollY < window.innerHeight) draw(t); });
+  }
+
+  /* Re-plan once fonts are in, and whenever the size or language changes the text */
+  let wait;
+  const later = () => { clearTimeout(wait); wait = setTimeout(layout, 180); };
+  (document.fonts?.ready || Promise.resolve()).then(later);
+  new ResizeObserver(later).observe(hero.querySelector(".hero__inner"));
+  window.addEventListener("resize", later);
   return { retheme() {} };
 }
 

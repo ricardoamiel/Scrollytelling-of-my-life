@@ -20,16 +20,14 @@ export const UI = {
     en: "Selected projects, hackathons and the research lines I am driving today.",
     es: "Proyectos, hackathons y las líneas de investigación que impulso hoy.",
   },
+  linkCode: { en: "Code", es: "Código" },
+  linkLive: { en: "Live demo", es: "Ver demo" },
   connectTitle: { en: "Let's connect", es: "Conectemos" },
   connectSub: {
     en: "The same story, with citations. Profiles, papers and a way to reach me.",
     es: "La misma historia, con citas. Perfiles, papers y una forma de contactarme.",
   },
   closingSign: { en: "Ricardo Amiel Acuña Villogas · Lima, Perú", es: "Ricardo Amiel Acuña Villogas · Lima, Perú" },
-  footer: {
-    en: "Built with vanilla JavaScript, SVG and D3.js v7. No frameworks.",
-    es: "Hecho con JavaScript puro, SVG y D3.js v7. Sin frameworks.",
-  },
 };
 
 /* ── Hero stat bar (from cv.tex) ─────────────────────────────────────────── */
@@ -115,8 +113,11 @@ export const CHAPTERS = [
   { // 13 Hackathons
     viz: "hackathon-bubbles", year: 2025,
     photos: [
+      { file: "calhacks-sign.jpg", en: "Cal Hacks 13.0 — bringing the Peruvian flag.", es: "Cal Hacks 13.0 — con la bandera del Perú." },
+      { file: "datafest-award.jpg", en: "Datafest — 3rd place in 2026.", es: "Datafest — 3.er puesto en 2026." },
+      { file: "calhacks-table.jpg", en: "Deep in the build at Cal Hacks.", es: "En plena construcción en Cal Hacks." },
+      { file: "calhacks-chaski.jpg", en: "Chaski, our Quechua interpreter, running on a phone.", es: "Chaski, nuestro intérprete de quechua, en un celular." },
       { file: "disrupton.jpeg", en: "Disrupton.", es: "Disrupton." },
-      { file: "datafest.jpeg", en: "Datafest — 3rd place in 2026.", es: "Datafest — 3.er puesto en 2026." },
       { file: "energia-hackathon.jpeg", en: "EnergIA hackathon.", es: "Hackathon EnergIA." },
     ],
   },
@@ -180,6 +181,67 @@ export const PROJECTS = [
     media: "ceoexplorer.jpg", title: "CEOExplorer",
     sub: "Frank Arnott Award · PDAC finalist", tags: ["Graph Neural Networks", "Geoscience", "Maps"],
     desc: { en: "A graph neural network that maps where Carlin-type gold is most likely in northern Nevada.", es: "Una red neuronal de grafos que ubica dónde es más probable hallar oro tipo Carlin en el norte de Nevada." },
+    code: "https://github.com/ricardoamiel/Frank-Arnott-Prototype-Nevada", live: "https://ricardoamiel.github.io/Frank-Arnott-Prototype-Nevada/",
+  },
+  {
+    media: "assets/projects/rala.jpg", title: "RALA-ChangeFormer",
+    sub: "Research · VISAPP 2026", tags: ["PyTorch", "Remote Sensing", "Attention"],
+    desc: { en: "Detects how buildings change between satellite images, with a lightweight attention mechanism.", es: "Detecta cómo cambian los edificios entre imágenes satelitales, con un mecanismo de atención ligero." },
+    code: "https://github.com/ricardoamiel/RALA-ChangeFormer",
+  },
+  {
+    media: "assets/projects/fino.jpg", title: "FINO",
+    sub: "Research · IEEE VIS 2026", tags: ["Visual Analytics", "VAST Challenge"],
+    desc: { en: "A visual analytics system built for the IEEE VAST Challenge.", es: "Un sistema de analítica visual creado para el IEEE VAST Challenge." },
+    code: "https://github.com/Josroyal/VAST_2026_RJJJ",
+  },
+  {
+    media: "assets/projects/perception.jpg", title: "Perception",
+    sub: "Research · Ongoing", tags: ["Computer Vision", "Urban Data"],
+    desc: { en: "Can a neural network find crime hotspots in Lima from street images alone?", es: "¿Puede una red neuronal hallar zonas de crimen en Lima solo con imágenes de la calle?" },
+    code: "https://github.com/ricardoamiel/Perception",
+  },
+  {
+    media: "assets/projects/afib.jpg", title: "Atrial Fibrillation Detection",
+    sub: "Research · Biomedical AI", tags: ["ECG", "Wavelets", "XAI"],
+    desc: { en: "Explainable detection of atrial fibrillation in ICU electrocardiograms.", es: "Detección explicable de fibrilación auricular en electrocardiogramas de UCI." },
+    code: "https://github.com/ricardoamiel/Atrial-Fibrillation-Detection-in-Electrocardiograms",
+  },
+  {
+    media: "assets/projects/eeg.jpg", title: "EEG & Schizophrenia",
+    sub: "Research · Biomedical AI", tags: ["EEG", "CNN", "Transformers"],
+    desc: { en: "Classifies schizophrenia from EEG signals, from classical models to Transformers.", es: "Clasifica esquizofrenia a partir de señales EEG, desde modelos clásicos hasta Transformers." },
+    code: "https://github.com/ricardoamiel/EEG-signal-prediction-for-schizophrenia-detection",
+  },
+  {
+    media: "assets/projects/procurement.jpg", title: "Public Procurement in Peru",
+    sub: "Data mining", tags: ["Spark", "Graphs", "Anomalies"],
+    desc: { en: "Large-scale data mining on Peru's open government contracts.", es: "Minería de datos a gran escala sobre las contrataciones abiertas del Estado peruano." },
+    code: "https://github.com/ricardoamiel/Open-recruitment-in-Peru---DataMining", live: "https://ricardoamiel.github.io/Open-recruitment-in-Peru---DataMining/",
+  },
+  {
+    media: "assets/projects/auditor.jpg", title: "Auditor ReAct",
+    sub: "LLM agents", tags: ["Multi-agent", "RAG", "FAISS"],
+    desc: { en: "A team of LLM agents that audits facts, maths and code.", es: "Un equipo de agentes LLM que audita hechos, matemática y código." },
+    code: "https://github.com/ricardoamiel/auditor-react", live: "https://ricardoamiel.github.io/auditor-react/",
+  },
+  {
+    media: "assets/projects/distilbert.jpg", title: "DistilBERTtinho",
+    sub: "NLP", tags: ["BERT", "Distillation"],
+    desc: { en: "How much of BERT survives when it is distilled into a smaller model?", es: "¿Cuánto de BERT sobrevive al destilarlo en un modelo más pequeño?" },
+    code: "https://github.com/ricardoamiel/DistillBERTtinho", live: "https://ricardoamiel.github.io/DistillBERTtinho/",
+  },
+  {
+    media: "assets/projects/cafetrace.jpg", title: "CafeTrace",
+    sub: "Disrupton 2026", tags: ["Traceability", "Dashboard"],
+    desc: { en: "A digital traceability passport for organic export coffee.", es: "Un pasaporte digital de trazabilidad para café orgánico de exportación." },
+    code: "https://github.com/ricardoamiel/CafeTrace-UI", live: "https://ricardoamiel.github.io/CafeTrace-UI/",
+  },
+  {
+    media: "calhacks-sign.jpg", title: "Chaski",
+    sub: "Cal Hacks 13.0 · UC Berkeley", tags: ["Speech", "Quechua", "Health"],
+    desc: { en: "A Quechua–Spanish medical interpreter for rural health workers.", es: "Un intérprete médico quechua–español para personal de salud rural." },
+    code: "https://github.com/Freddyx14/chaski",
   },
   {
     media: "conectarte.jpeg", title: "ConectArte",
@@ -192,7 +254,7 @@ export const PROJECTS = [
     desc: { en: "Intensive innovation hackathon — collaboration under pressure and rapid learning.", es: "Hackathon de innovación intensiva — colaboración bajo presión y aprendizaje acelerado." },
   },
   {
-    media: "datafest2.jpeg", title: "Datafest",
+    media: "datafest-award.jpg", title: "Datafest",
     sub: "Data hackathon · 3rd place 2026", tags: ["Data", "ML", "Analytics"],
     desc: { en: "Turning raw datasets into insight against the clock — and a podium finish in 2026.", es: "Convertir datasets en información contra el reloj — y un podio en 2026." },
   },
@@ -200,6 +262,43 @@ export const PROJECTS = [
     media: "energia2.jpeg", title: "EnergIA",
     sub: "Energy + AI hackathon", tags: ["Energy", "AI", "Sustainability"],
     desc: { en: "Applying machine learning to energy challenges with a multidisciplinary team.", es: "Aplicar machine learning a retos energéticos con un equipo multidisciplinario." },
+    code: "https://github.com/ricardoamiel/Energia-CaliSmart",
+  },
+  {
+    media: "assets/projects/mlscratch.jpg", title: "ML From Scratch",
+    sub: "Teaching", tags: ["NumPy", "scikit-learn", "R"],
+    desc: { en: "An interactive guide to machine learning for first-year students.", es: "Una guía interactiva de machine learning para estudiantes de primer año." },
+    code: "https://github.com/ricardoamiel/ML-from-scratch", live: "https://ricardoamiel.github.io/ML-from-scratch/",
+  },
+  {
+    media: "assets/projects/agm.jpg", title: "AGM & BigCLAM",
+    sub: "Visual analytics", tags: ["D3.js", "Graphs"],
+    desc: { en: "Overlapping community detection, explained step by step.", es: "Detección de comunidades superpuestas, explicada paso a paso." },
+    code: "https://github.com/ricardoamiel/AGM_BigClam", live: "https://ricardoamiel.github.io/AGM_BigClam/",
+  },
+  {
+    media: "assets/projects/knn.jpg", title: "KNN Graph Communities",
+    sub: "Visual analytics", tags: ["Louvain", "ResNet-50"],
+    desc: { en: "Finds style communities among 2,000 H&M fashion images.", es: "Encuentra comunidades de estilo entre 2000 imágenes de moda de H&M." },
+    code: "https://github.com/ricardoamiel/Grafo-KNN", live: "https://ricardoamiel.github.io/Grafo-KNN/",
+  },
+  {
+    media: "assets/projects/dimred.jpg", title: "Dimensionality Reduction",
+    sub: "Teaching", tags: ["PCA", "t-SNE", "UMAP"],
+    desc: { en: "PCA, SVD, t-SNE and UMAP from scratch, one step at a time.", es: "PCA, SVD, t-SNE y UMAP desde cero, paso a paso." },
+    code: "https://github.com/ricardoamiel/Dimensionality-Reduction", live: "https://ricardoamiel.github.io/Dimensionality-Reduction/",
+  },
+  {
+    media: "assets/projects/soundscope.jpg", title: "SoundScope",
+    sub: "Visual analytics", tags: ["RadViz", "Spotify"],
+    desc: { en: "Explores Spotify music across many dimensions at once.", es: "Explora música de Spotify en muchas dimensiones a la vez." },
+    code: "https://github.com/ricardoamiel/Multidimensional-Visualization",
+  },
+  {
+    media: "assets/projects/utecvis.jpg", title: "UTECVis",
+    sub: "Visual analytics", tags: ["D3.js", "Networks"],
+    desc: { en: "The network of research collaborations between UTEC professors.", es: "La red de colaboraciones de investigación entre profesores de UTEC." },
+    code: "https://github.com/ricardoamiel/Utec-Network-Visualization", live: "https://ricardoamiel.github.io/Utec-Network-Visualization/",
   },
 ];
 
@@ -210,7 +309,7 @@ export const LINKS = [
   { icon: "iD", title: "ORCID", sub: "0009-0005-7543-2232", desc: { en: "Verified research identity.", es: "Identidad de investigación verificada." }, url: "https://orcid.org/0009-0005-7543-2232" },
   { icon: "GS", title: "Publications", sub: "Google Scholar", desc: { en: "VISAPP 2026, Springer CCIS and IEEE VIS 2026.", es: "VISAPP 2026, Springer CCIS e IEEE VIS 2026." }, url: "https://scholar.google.com/citations?user=ozkn9qYAAAAJ&hl=en" },
   { icon: "@", title: "Email", sub: "ricardo.acuna@utec.edu.pe", desc: { en: "The fastest way to reach me.", es: "La forma más rápida de contactarme." }, url: "mailto:ricardo.acuna@utec.edu.pe" },
-  { icon: "PDF", title: "Full CV", sub: "Research CV · PDF", desc: { en: "The traditional résumé, for the record.", es: "El currículum tradicional, para el registro." }, url: { en: "https://drive.google.com/file/d/1R-VlmMNboIXIEAW0dBOu_uUjfCIXgLTm/view?usp=sharing", es: "https://drive.google.com/file/d/1BAaLb_xk5BKbtDfTmnbVlRHMDe7L8tE5/view?usp=sharing" } },
+  { icon: "PDF", title: "Full CV", sub: "Research CV · PDF", desc: { en: "The traditional résumé, for the record.", es: "El currículum tradicional, para el registro." }, url: { en: "https://drive.google.com/file/d/1XAal4pBgZhJWGWxpmhohK2CYN-BVd7qm/view?usp=sharing", es: "https://drive.google.com/file/d/1LapVdAue4IuBZ82uDQuJlJgpGXRPdIgA/view?usp=sharing" } },
 ];
 
 /* Publication tree (P1–P4 from cv.tex) for the pub-tree visualization */

@@ -78,7 +78,7 @@ import { $, $$, rafThrottle, clamp } from "./modules/utils.js";
 
   story.chapters.forEach((c) => io.observe(c.el));
   // observe non-chapter reveal sections
-  $$(".cards-section, .closing, .footer").forEach((s) => io.observe(s));
+  $$(".cards-section, .closing").forEach((s) => io.observe(s));
 
   /* Deep-link: ?goto=N scrolls a chapter into view on load (also used for QA). */
   const params = new URLSearchParams(location.search);
