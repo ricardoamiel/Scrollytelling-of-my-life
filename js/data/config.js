@@ -37,7 +37,7 @@ export const HERO = {
   name: ["Ricardo", "Acuña"],
   photo: "perfil.jpeg",
   stats: [
-    { num: "18.21", accent: "/20", lab: { en: "Last-year GPA", es: "Promedio del último año" } },
+    { num: "18.21", accent: "/20", lab: { en: "Last-semester GPA", es: "Promedio del último semestre" } },
     { num: "2", accent: "nd", lab: { en: "of 125 · two years running", es: "de 125 · dos años seguidos" } },
     { num: "3", accent: "", lab: { en: "Publications · VISAPP · CCIS · VIS", es: "Publicaciones · VISAPP · CCIS · VIS" } },
     { num: "4", accent: "", lab: { en: "Countries in the journey", es: "Países en el viaje" } },

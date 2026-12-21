@@ -816,7 +816,7 @@ function honorMilestone(stage, ctx) {
       .transition().delay(300).duration(200).style("opacity", 1).each(function () { countUp(this, 18.21, { decimals: 2, dur: 1600 }); });
     medal.append("text").attr("text-anchor", "middle").attr("y", 22).attr("class", "viz-mono").text("/ 20");
     medal.append("text").attr("text-anchor", "middle").attr("y", 92).attr("class", "viz-label")
-      .text(es ? "Promedio del último año · Dean's List" : "Last-year GPA · Dean's List");
+      .text(es ? "Promedio del último semestre · Dean's List" : "Last-semester GPA · Dean's List");
 
     const stats = [ { v: 2, suf: es ? "º / 125" : "nd / 125", l: es ? "Puesto · dos años seguidos" : "Rank · two years running" },
                     { v: 3, suf: "", l: es ? "Publicaciones · VISAPP · CCIS · VIS" : "Publications · VISAPP · CCIS · VIS" } ];
