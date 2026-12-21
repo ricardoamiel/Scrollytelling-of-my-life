@@ -177,6 +177,11 @@ export const CHAPTERS = [
 /* ── Projects & hackathons (cards) — from cv.tex + photos ─────────────────── */
 export const PROJECTS = [
   {
+    media: "ceoexplorer.jpg", title: "CEOExplorer",
+    sub: "Frank Arnott Award · PDAC finalist", tags: ["Graph Neural Networks", "Geoscience", "Maps"],
+    desc: { en: "A graph neural network that maps where Carlin-type gold is most likely in northern Nevada.", es: "Una red neuronal de grafos que ubica dónde es más probable hallar oro tipo Carlin en el norte de Nevada." },
+  },
+  {
     media: "conectarte.jpeg", title: "ConectArte",
     sub: "UTEC · Product design", tags: ["Strategy", "UX", "Community"],
     desc: { en: "A platform to preserve and connect young audiences with art — events, vinyls, conventions.", es: "Una plataforma para preservar y conectar a jóvenes con el arte — eventos, vinilos, convenciones." },
@@ -205,7 +210,7 @@ export const LINKS = [
   { icon: "iD", title: "ORCID", sub: "0009-0005-7543-2232", desc: { en: "Verified research identity.", es: "Identidad de investigación verificada." }, url: "https://orcid.org/0009-0005-7543-2232" },
   { icon: "GS", title: "Publications", sub: "Google Scholar", desc: { en: "VISAPP 2026, Springer CCIS and IEEE VIS 2026.", es: "VISAPP 2026, Springer CCIS e IEEE VIS 2026." }, url: "https://scholar.google.com/citations?user=ozkn9qYAAAAJ&hl=en" },
   { icon: "@", title: "Email", sub: "ricardo.acuna@utec.edu.pe", desc: { en: "The fastest way to reach me.", es: "La forma más rápida de contactarme." }, url: "mailto:ricardo.acuna@utec.edu.pe" },
-  { icon: "PDF", title: "Full CV", sub: "Research CV · PDF", desc: { en: "The traditional résumé, for the record.", es: "El currículum tradicional, para el registro." }, url: { en: "https://drive.google.com/file/d/1T9qf-BzHlwgDwqmmOVcXf-c9VB68L8vw/view?usp=sharing", es: "https://drive.google.com/file/d/15lNx9Cs8hOvqdU8DKBR4IJ5Tf1kbcDcc/view?usp=sharing" } },
+  { icon: "PDF", title: "Full CV", sub: "Research CV · PDF", desc: { en: "The traditional résumé, for the record.", es: "El currículum tradicional, para el registro." }, url: { en: "https://drive.google.com/file/d/1R-VlmMNboIXIEAW0dBOu_uUjfCIXgLTm/view?usp=sharing", es: "https://drive.google.com/file/d/1BAaLb_xk5BKbtDfTmnbVlRHMDe7L8tE5/view?usp=sharing" } },
 ];
 
 /* Publication tree (P1–P4 from cv.tex) for the pub-tree visualization */

@@ -515,6 +515,7 @@ function hackathonBubbles(stage, ctx) {
   const W = 600, H = 520, s = svg(stage, W, H), g = s.append("g");
   const es = ctx.i18n.lang === "es";
   const data = [
+    { n: "Frank Arnott", v: 30, note: { en: "Finalist · PDAC, Toronto", es: "Finalista · PDAC, Toronto" } },
     { n: "Disrupton", v: 30, note: { en: "Innovation · 48h", es: "Innovación · 48h" } },
     { n: "Datafest", v: 26, note: { en: "Data & ML", es: "Datos & ML" } },
     { n: "EnergIA", v: 24, note: { en: "Energy + AI", es: "Energía + IA" } },
@@ -528,11 +529,11 @@ function hackathonBubbles(stage, ctx) {
     const node = g.selectAll("g").data(root.leaves()).join("g")
       .attr("transform", (d) => `translate(${d.x},${d.y})`).style("opacity", 0).style("cursor", "pointer");
     node.append("circle").attr("r", 0)
-      .style("fill", (d, i) => i < 3 ? "var(--accent)" : "var(--surface-2)").style("opacity", (d, i) => i < 3 ? 0.85 : 1)
+      .style("fill", (d, i) => i < 4 ? "var(--accent)" : "var(--surface-2)").style("opacity", (d, i) => i < 4 ? 0.85 : 1)
       .style("stroke", "var(--accent)").style("stroke-width", 1.2)
       .transition().delay((_, i) => i * 130).duration(900).ease(d3.easeElasticOut.amplitude(0.8)).attr("r", (d) => d.r);
     node.append("text").attr("text-anchor", "middle").attr("dy", 4).style("font-size", (d) => `${Math.min(d.r / 3.4, 15)}px`)
-      .style("font-weight", 600).style("fill", (d, i) => i < 3 ? "var(--bg)" : "var(--text)").text((d) => d.data.n);
+      .style("font-weight", 600).style("fill", (d, i) => i < 4 ? "var(--bg)" : "var(--text)").text((d) => d.data.n);
     node.transition().delay((_, i) => i * 130).duration(400).style("opacity", 1);
     node.on("mousemove", (ev, d) => d.data.note && showTip(`<strong>${d.data.n}</strong><br>${ctx.i18n.t(d.data.note)}`, ev)).on("mouseleave", hideTip);
   }, retheme() {} };

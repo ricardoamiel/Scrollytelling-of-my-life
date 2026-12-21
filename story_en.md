@@ -128,6 +128,8 @@ Each one taught me collaboration, pressure, and rapid learning.
 
 Later came a 3rd place at Datafest 2026 and Cal Hacks 13.0.
 
+Most recently, my team became a finalist for the Frank Arnott Award at PDAC in Toronto, using AI to look for gold in Nevada.
+
 ---
 
 ## Applied research — World Models

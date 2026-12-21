@@ -128,6 +128,8 @@ Cada uno fue una lección de colaboración, presión y aprendizaje acelerado.
 
 Luego llegaron un 3.er puesto en Datafest 2026 y Cal Hacks 13.0.
 
+Lo más reciente: mi equipo quedó finalista del Frank Arnott Award en el PDAC de Toronto, usando IA para buscar oro en Nevada.
+
 ---
 
 ## Investigación aplicada — World Models
