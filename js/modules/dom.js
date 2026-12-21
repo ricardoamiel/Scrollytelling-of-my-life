@@ -138,7 +138,7 @@ export class StoryDOM {
         <p data-i18n="connectSub">${i18n.t(UI.connectSub)}</p>
       </div>
       <div class="cards">${LINKS.map((l) => `
-        <a class="card" href="${l.url}" target="_blank" rel="noopener">
+        <a class="card" href="${typeof l.url === "string" ? l.url : i18n.t(l.url)}" data-link-url target="_blank" rel="noopener">
           <div class="card__icon">${l.icon}</div>
           <div class="card__title">${l.title}</div>
           <div class="card__sub">${l.sub}</div>
@@ -189,6 +189,7 @@ export class StoryDOM {
     // projects + links descriptions
     document.querySelectorAll("[data-proj-desc]").forEach((n, idx) => { n.textContent = i18n.t(PROJECTS[idx].desc); });
     document.querySelectorAll("[data-link-desc]").forEach((n, idx) => { n.textContent = i18n.t(LINKS[idx].desc); });
+    document.querySelectorAll("[data-link-url]").forEach((n, idx) => { const u = LINKS[idx].url; n.href = typeof u === "string" ? u : i18n.t(u); });
     this.refreshClosing();
   }
 }
