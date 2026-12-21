@@ -5,7 +5,7 @@
 
 /* ── Theme tokens ─────────────────────────────────────────────────────────── */
 :root {
-  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-sans); /* titles */
   --font-sans: "Poppins", "Segoe UI", system-ui, sans-serif;
   --font-mono: var(--font-sans); /* small labels */
 

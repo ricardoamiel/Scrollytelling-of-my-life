@@ -130,6 +130,7 @@ export class StoryDOM {
           ${p.code ? `<div class="card__links">
             <a href="${p.code}" target="_blank" rel="noopener" aria-label="${p.title} · GitHub"><span data-i18n="linkCode">${i18n.t(UI.linkCode)}</span> ↗</a>
             ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener" aria-label="${p.title} · demo"><span data-i18n="linkLive">${i18n.t(UI.linkLive)}</span> ↗</a>` : ""}
+            ${p.video ? `<a href="${p.video}" target="_blank" rel="noopener" aria-label="${p.title} · video"><span data-i18n="linkVideo">${i18n.t(UI.linkVideo)}</span> ↗</a>` : ""}
           </div>` : ""}
         </article>`).join("")}</div>`;
     this.root.appendChild(proj);

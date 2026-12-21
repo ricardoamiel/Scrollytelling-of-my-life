@@ -22,6 +22,7 @@ export const UI = {
   },
   linkCode: { en: "Code", es: "Código" },
   linkLive: { en: "Live demo", es: "Ver demo" },
+  linkVideo: { en: "Video demo", es: "Video demo" },
   connectTitle: { en: "Let's connect", es: "Conectemos" },
   connectSub: {
     en: "The same story, with citations. Profiles, papers and a way to reach me.",
@@ -193,7 +194,7 @@ export const PROJECTS = [
     media: "assets/projects/fino.jpg", title: "FINO",
     sub: "Research · IEEE VIS 2026", tags: ["Visual Analytics", "VAST Challenge"],
     desc: { en: "A visual analytics system built for the IEEE VAST Challenge.", es: "Un sistema de analítica visual creado para el IEEE VAST Challenge." },
-    code: "https://github.com/Josroyal/VAST_2026_RJJJ",
+    code: "https://github.com/Josroyal/VAST_2026_RJJJ", video: "https://www.youtube.com/watch?v=arlZhDuwq6I",
   },
   {
     media: "assets/projects/perception.jpg", title: "Perception",
