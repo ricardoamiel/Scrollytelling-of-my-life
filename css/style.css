@@ -230,7 +230,12 @@ body::before {
 
 /* ── Scroll reveal primitives ─────────────────────────────────────────────── */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
-.chapter.is-active .reveal { opacity: 1; transform: none; }
+.chapter.is-active .reveal,
+.cards-section.is-active .reveal,
+.closing.is-active .reveal { opacity: 1; transform: none; }
+.cards-section.is-active .card:nth-child(2) { transition-delay: 0.08s; }
+.cards-section.is-active .card:nth-child(3) { transition-delay: 0.16s; }
+.cards-section.is-active .card:nth-child(n+4) { transition-delay: 0.24s; }
 .chapter.is-active .reveal--1 { transition-delay: 0.05s; }
 .chapter.is-active .reveal--2 { transition-delay: 0.15s; }
 .chapter.is-active .reveal--3 { transition-delay: 0.25s; }
@@ -293,7 +298,7 @@ body::before {
 .gallery--3 { grid-template-columns: repeat(3, 1fr); }
 .gallery--stack { grid-template-columns: 1fr; }
 .photo {
-  position: relative; overflow: hidden; border-radius: 12px;
+  position: relative; overflow: hidden; border-radius: 12px; margin: 0;
   border: 1px solid var(--border); box-shadow: var(--photo-shadow);
   background: var(--bg-soft); aspect-ratio: 4 / 3;
   transform: perspective(1100px) rotateX(0deg) rotateY(0deg);
@@ -353,9 +358,9 @@ body::before {
 .immersive__bg { position: absolute; inset: -4%; z-index: 0; transform: translate(var(--ix, 0px), var(--iy, 0px)); transition: transform 0.6s var(--ease); }
 .immersive__bg img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 6s linear; cursor: zoom-in; }
 .chapter--immersive.is-active .immersive__bg img { transform: scale(1); }
-.immersive__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.2) 60%, transparent 100%); }
+.immersive__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.15) 55%, transparent 80%), linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.55) 40%, rgba(0,0,0,0.12) 75%, transparent 100%); }
 .immersive__content { position: relative; z-index: 2; padding: 0 clamp(28px,6vw,90px) 14vh calc(var(--rail-w) + 24px); max-width: 44rem; color: #fff; }
-.immersive__content .chapter__title, .immersive__content .chapter__body p { color: #fff; }
+.immersive__content .chapter__title, .immersive__content .chapter__body p { color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,0.65); }
 .immersive__content .chapter__body strong { color: #fff; }
 
 /* ── Cards (projects & external links) ────────────────────────────────────── */
@@ -469,7 +474,10 @@ text { font-family: var(--font-sans); }
 @media (max-width: 560px) {
   .topbar__name { display: none; }
   .gallery--3, .gallery--2 { grid-template-columns: 1fr 1fr; }
-  .hero__stats { gap: 24px; }
+  .hero { padding: 84px 20px 120px; }
+  .hero__constellation { opacity: 0.35; }
+  .hero__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 14px; margin-top: 32px; }
+  .hero__stat-lab { font-size: 0.6rem; letter-spacing: 0.06em; }
   .chapter__viz { min-height: 44vh; }
 }
 

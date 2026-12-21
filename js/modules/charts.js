@@ -652,7 +652,7 @@ function pubTree(stage, ctx) {
     g.append("circle").attr("cx", root.x).attr("cy", root.y).attr("r", 0)
       .style("fill", "var(--accent)").transition().duration(600).ease(d3.easeBackOut).attr("r", 9);
     g.append("text").attr("x", root.x).attr("y", root.y - 20).attr("text-anchor", "middle").attr("class", "viz-strong")
-      .style("font-size", "13px").text(ctx.i18n.lang === "es" ? "Visión Computacional · GINIA" : "Computer Vision · GINIA");
+      .style("font-size", "13px").text(ctx.i18n.lang === "es" ? "Investigación · UTEC" : "Research · UTEC");
     const PUBS = ctx.publications;
     const bw = (W - 60) / PUBS.length;
     PUBS.forEach((p, i) => {
@@ -711,13 +711,69 @@ function doorMap(stage, ctx) {
   }, retheme() {} };
 }
 
-/* ── 20 · research-lines — 3 parallel flowing streams ────────────────────── */
+/* ── 20 · cv-detect — a camera feed with live detections and an alert ───── */
+function cvDetect(stage, ctx) {
+  const W = 620, H = 470, s = svg(stage, W, H), g = s.append("g");
+  const F = { x: 30, y: 40, w: W - 60, h: 330 };
+  let raf;
+  return { play() {
+    const es = ctx.i18n.lang === "es";
+    g.selectAll("*").remove();
+    cancelAnimationFrame(raf);
+    // camera frame + REC marker
+    g.append("rect").attr("x", F.x).attr("y", F.y).attr("width", F.w).attr("height", F.h).attr("rx", 10)
+      .style("fill", "var(--surface-2)").style("stroke", "var(--border-strong)");
+    for (let i = 1; i < 6; i++) g.append("line").attr("x1", F.x).attr("x2", F.x + F.w).attr("y1", F.y + (F.h / 6) * i).attr("y2", F.y + (F.h / 6) * i)
+      .style("stroke", "var(--border)").style("opacity", 0.6);
+    g.append("circle").attr("cx", F.x + 18).attr("cy", F.y + 18).attr("r", 5).style("fill", "#e5484d")
+      .append("animate").attr("attributeName", "opacity").attr("values", "1;0.2;1").attr("dur", "1.6s").attr("repeatCount", "indefinite");
+    g.append("text").attr("x", F.x + 30).attr("y", F.y + 22).attr("class", "viz-mono").style("font-size", "11px").text("CAM 03 · LIVE");
+    // restricted zone
+    const Z = { x: F.x + F.w * 0.62, y: F.y + 40, w: F.w * 0.33, h: F.h - 70 };
+    g.append("rect").attr("x", Z.x).attr("y", Z.y).attr("width", Z.w).attr("height", Z.h).attr("rx", 6)
+      .style("fill", "var(--accent)").style("opacity", 0.07).style("stroke", "var(--accent)").style("stroke-dasharray", "6 5");
+    g.append("text").attr("x", Z.x + 8).attr("y", Z.y + 16).attr("class", "viz-mono").style("font-size", "10px")
+      .text(es ? "zona restringida" : "restricted zone");
+    const people = d3.range(4).map((i) => ({ i, x: F.x + 60 + i * 95, y: F.y + 120 + (i % 2) * 90, vx: 0.35 + i * 0.12, ph: i * 1.7 }));
+    const boxes = g.append("g");
+    const alert = g.append("g").attr("transform", `translate(${W / 2},${F.y + F.h + 44})`).style("opacity", 0);
+    alert.append("rect").attr("x", -150).attr("y", -18).attr("width", 300).attr("height", 34).attr("rx", 17)
+      .style("fill", "var(--accent)");
+    alert.append("text").attr("text-anchor", "middle").attr("y", 4).style("font-size", "12px").style("font-weight", 700)
+      .style("fill", "var(--bg)").text(es ? "⚠ alerta: ingreso a zona restringida" : "⚠ alert: restricted-zone entry");
+    const draw = (t) => {
+      people.forEach((p) => {
+        p.x += p.vx; if (p.x > F.x + F.w - 50) p.x = F.x + 20;
+        p.cy = p.y + Math.sin(t * 1.2 + p.ph) * 14;
+      });
+      const inZone = (p) => p.x + 18 > Z.x && p.x < Z.x + Z.w;
+      const sel = boxes.selectAll("g").data(people, (d) => d.i).join((en) => {
+        const n = en.append("g");
+        n.append("circle").attr("class", "dot").attr("r", 7).style("fill", "var(--text-soft)");
+        n.append("rect").attr("class", "bb").attr("rx", 3).attr("width", 36).attr("height", 70).attr("x", -18).attr("y", -20).style("fill", "none").style("stroke-width", 1.6);
+        n.append("text").attr("class", "lab").attr("x", -18).attr("y", -26).style("font-size", "10px").style("font-family", "var(--font-mono)");
+        return n;
+      });
+      sel.attr("transform", (d) => `translate(${d.x},${d.cy})`);
+      sel.select(".bb").style("stroke", (d) => inZone(d) ? "#e5484d" : "var(--accent)");
+      sel.select(".lab").style("fill", (d) => inZone(d) ? "#e5484d" : "var(--accent)")
+        .text((d) => `${es ? "persona" : "person"} ${(0.9 + ((d.i * 37) % 9) / 100).toFixed(2)}`);
+      alert.style("opacity", people.some(inZone) ? 1 : 0.25);
+    };
+    if (REDUCED) { draw(0); return; }
+    const t0 = performance.now();
+    const tick = (now) => { draw((now - t0) / 1000); raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+  }, stop() { cancelAnimationFrame(raf); }, retheme() {} };
+}
+
+/* ── 21 · research-lines — 3 parallel flowing streams ────────────────────── */
 function researchLines(stage, ctx) {
   const W = 620, H = 460, s = svg(stage, W, H), g = s.append("g");
   const es = ctx.i18n.lang === "es";
   const labels = es
-    ? ["Detección de crimen por percepción", "Benchmark PeruSafe", "GiniaCAM · condicionamiento"]
-    : ["Crime detection via perception", "PeruSafe benchmark", "GiniaCAM · conditioning"];
+    ? ["Visión computacional", "IA biomédica", "Analítica visual"]
+    : ["Computer vision", "Biomedical AI", "Visual analytics"];
   let raf;
   return { play() {
     g.selectAll("*").remove();
@@ -757,13 +813,13 @@ function honorMilestone(stage, ctx) {
       .attr("stroke-dasharray", 390).attr("stroke-dashoffset", 390).transition().duration(1400).attr("stroke-dashoffset", 0);
     medal.append("text").attr("text-anchor", "middle").attr("y", -2).style("font-family", "var(--font-serif)")
       .style("font-weight", 700).style("font-size", "30px").style("fill", "var(--accent)").style("opacity", 0)
-      .transition().delay(300).duration(200).style("opacity", 1).each(function () { countUp(this, 18.24, { decimals: 2, dur: 1600 }); });
+      .transition().delay(300).duration(200).style("opacity", 1).each(function () { countUp(this, 18.21, { decimals: 2, dur: 1600 }); });
     medal.append("text").attr("text-anchor", "middle").attr("y", 22).attr("class", "viz-mono").text("/ 20");
     medal.append("text").attr("text-anchor", "middle").attr("y", 92).attr("class", "viz-label")
-      .text(es ? "Promedio del año · Dean's List" : "Current-year GPA · Dean's List");
+      .text(es ? "Promedio del último año · Dean's List" : "Last-year GPA · Dean's List");
 
-    const stats = [ { v: 2, suf: es ? "º / 144" : "nd / 144", l: es ? "Puesto · Ciencia de Datos" : "Rank · Data Science" },
-                    { v: 1, suf: "", l: es ? "Paper publicado · VISAPP" : "Published paper · VISAPP" } ];
+    const stats = [ { v: 2, suf: es ? "º / 125" : "nd / 125", l: es ? "Puesto · dos años seguidos" : "Rank · two years running" },
+                    { v: 3, suf: "", l: es ? "Publicaciones · VISAPP · CCIS · VIS" : "Publications · VISAPP · CCIS · VIS" } ];
     stats.forEach((st, i) => {
       const x = W / 2 + (i === 0 ? -130 : 130), y = 350;
       const num = g.append("text").attr("x", x).attr("y", y).attr("text-anchor", "middle").style("font-family", "var(--font-serif)")
@@ -784,8 +840,8 @@ function journeyLine(stage, ctx) {
   return { play() {
     g.selectAll("*").remove();
     const stops = es
-      ? ["Abancay","Matemáticas","Música","Docencia","UTEC","Investigación","VISAPP","Hoy"]
-      : ["Abancay","Mathematics","Music","Teaching","UTEC","Research","VISAPP","Today"];
+      ? ["Abancay","Matemáticas","Música","Docencia","UTEC","Investigación","Publicaciones","Hoy"]
+      : ["Abancay","Mathematics","Music","Teaching","UTEC","Research","Publications","Today"];
     const pts = stops.map((_, i) => {
       const t = i / (stops.length - 1);
       return [60 + t * (W - 120), H / 2 + Math.sin(t * Math.PI * 3) * (120 - t * 40) + (Math.random() - 0.5) * 30];
@@ -849,7 +905,7 @@ const REGISTRY = {
   "friends-network": friendsNetwork, "etl-pipeline": etlPipeline, "courage-bloom": courageBloom,
   "sorting-bars": sortingBars, "research-network": researchNetwork, "hackathon-bubbles": hackathonBubbles,
   "driving-world": drivingWorld, "automation-bots": automationBots, "risk-ab": riskAB, "fgv-topics": fgvTopics,
-  "pub-tree": pubTree, "door-map": doorMap, "research-lines": researchLines, "honor-milestone": honorMilestone,
+  "pub-tree": pubTree, "door-map": doorMap, "cv-detect": cvDetect, "research-lines": researchLines, "honor-milestone": honorMilestone,
   "journey-line": journeyLine,
 };
 

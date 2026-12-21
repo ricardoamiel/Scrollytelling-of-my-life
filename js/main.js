@@ -68,7 +68,7 @@ import { $, $$, rafThrottle, clamp } from "./modules/utils.js";
       const c = story.chapters.find((ch) => ch.el === e.target);
       if (c) ratios.set(c, e.isIntersecting ? e.intersectionRatio : 0);
       // reveal-only sections (no viz) just toggle the active class for animations
-      if (!c) e.target.classList.toggle("is-active", e.isIntersecting && e.intersectionRatio > 0.2);
+      if (!c && e.isIntersecting) e.target.classList.add("is-active");
     });
     // pick the chapter with the highest visible ratio
     let best = null, bestR = 0.25;
@@ -122,6 +122,7 @@ import { $, $$, rafThrottle, clamp } from "./modules/utils.js";
     $$(".ctrl__lang", langToggle).forEach((s) => s.classList.toggle("is-active", s.dataset.lang === i18n.lang));
   }
   paintLang();
+  story.setLang(); // translate static chrome (e.g. scroll hint) on first load
   langToggle.addEventListener("click", () => i18n.toggle());
   i18n.onChange(() => {
     story.setLang();

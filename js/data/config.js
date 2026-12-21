@@ -12,8 +12,8 @@ export const PHOTO_DIR = "assets/photos/";
 export const UI = {
   scrollHint: { en: "Scroll to begin", es: "Desplázate para empezar" },
   heroTagline: {
-    en: "Data Scientist · Computer-Vision Researcher · Teacher · Guitarist. A story told in mathematics, music and code — from Abancay to the world.",
-    es: "Científico de Datos · Investigador en Visión Computacional · Docente · Guitarrista. Una historia contada en matemáticas, música y código — de Abancay al mundo.",
+    en: "Computer Vision & Biomedical AI Researcher · AI Engineer · Teacher · Guitarist. A story told in mathematics, music and code — from Abancay to the world.",
+    es: "Investigador en Visión Computacional e IA Biomédica · AI Engineer · Docente · Guitarrista. Una historia contada en matemáticas, música y código — de Abancay al mundo.",
   },
   projectsTitle: { en: "Things I have built", es: "Cosas que he construido" },
   projectsSub: {
@@ -37,9 +37,9 @@ export const HERO = {
   name: ["Ricardo", "Acuña"],
   photo: "perfil.jpeg",
   stats: [
-    { num: "18.24", accent: "/20", lab: { en: "Current-year GPA", es: "Promedio del año" } },
-    { num: "2", accent: "nd", lab: { en: "Rank of 144 · Data Science", es: "Puesto de 144 · Ciencia de Datos" } },
-    { num: "1", accent: "", lab: { en: "Paper published · VISAPP", es: "Paper publicado · VISAPP" } },
+    { num: "18.21", accent: "/20", lab: { en: "Last-year GPA", es: "Promedio del último año" } },
+    { num: "2", accent: "nd", lab: { en: "of 125 · two years running", es: "de 125 · dos años seguidos" } },
+    { num: "3", accent: "", lab: { en: "Publications · VISAPP · CCIS · VIS", es: "Publicaciones · VISAPP · CCIS · VIS" } },
     { num: "4", accent: "", lab: { en: "Countries in the journey", es: "Países en el viaje" } },
   ],
 };
@@ -54,7 +54,7 @@ export const TIMELINE = [
   { year: 2023, label: { en: "Teaching", es: "Docencia" } },
   { year: 2024, label: { en: "First startup", es: "Primera startup" } },
   { year: 2025, label: { en: "Research & fear-less", es: "Investigación" } },
-  { year: 2026, label: { en: "Publication", es: "Publicación" } },
+  { year: 2026, label: { en: "Publications", es: "Publicaciones" } },
 ];
 
 /* ── Chapter metadata, in Markdown order ─────────────────────────────────────
@@ -116,7 +116,7 @@ export const CHAPTERS = [
     viz: "hackathon-bubbles", year: 2025,
     photos: [
       { file: "disrupton.jpeg", en: "Disrupton.", es: "Disrupton." },
-      { file: "datafest.jpeg", en: "Datafest.", es: "Datafest." },
+      { file: "datafest.jpeg", en: "Datafest — 3rd place in 2026.", es: "Datafest — 3.er puesto en 2026." },
       { file: "energia-hackathon.jpeg", en: "EnergIA hackathon.", es: "Hackathon EnergIA." },
     ],
   },
@@ -143,7 +143,7 @@ export const CHAPTERS = [
       route: ["lima", "rio"],
     },
   },
-  { // 18 Scientific publication
+  { // 18 Scientific publications
     viz: "pub-tree", year: 2026, layout: "viz-first",
     photos: [
       { file: "conference-card.jpeg", en: "VISAPP 2026 — Marbella, Spain.", es: "VISAPP 2026 — Marbella, España." },
@@ -155,18 +155,21 @@ export const CHAPTERS = [
     viz: "door-map", year: 2026,
     data: { route: ["lima", "vancouver"] },
   },
-  { // 20 Current work — teaching & research
+  { // 20 Misti AI — computer vision in production
+    viz: "cv-detect", year: 2026,
+  },
+  { // 21 Current work — research assistant, TA, research lines
     viz: "research-lines", year: 2026,
   },
-  { // 21 Recognition — Dean's List
+  { // 22 Recognition — Dean's List, graduation
     viz: "honor-milestone", year: 2026, layout: "viz-first",
     photos: [
       { file: "deanlist.jpeg", en: "Dean's List for Academic Excellence.", es: "Cuadro de Honor por Excelencia Académica." },
-      { file: "deanlisttop3.jpeg", en: "Ranked among the top of the cohort.", es: "Entre los primeros de la promoción." },
+      { file: "deanlisttop3.jpeg", en: "2nd of 125, two years running.", es: "2.º de 125, dos años seguidos." },
       { file: "with-advisors-and-family.jpeg", en: "With advisors and family.", es: "Con asesores y familia." },
     ],
   },
-  { // 22 Final reflection
+  { // 23 Final reflection
     viz: "journey-line", year: 2026,
   },
 ];
@@ -185,8 +188,8 @@ export const PROJECTS = [
   },
   {
     media: "datafest2.jpeg", title: "Datafest",
-    sub: "Data hackathon", tags: ["Data", "ML", "Analytics"],
-    desc: { en: "Data-driven hackathon turning raw datasets into insight against the clock.", es: "Hackathon de datos: convertir datasets en información contra el reloj." },
+    sub: "Data hackathon · 3rd place 2026", tags: ["Data", "ML", "Analytics"],
+    desc: { en: "Turning raw datasets into insight against the clock — and a podium finish in 2026.", es: "Convertir datasets en información contra el reloj — y un podio en 2026." },
   },
   {
     media: "energia2.jpeg", title: "EnergIA",
@@ -200,7 +203,7 @@ export const LINKS = [
   { icon: "in", title: "LinkedIn", sub: "ricardo-amiel", desc: { en: "Professional profile & updates.", es: "Perfil profesional y novedades." }, url: "https://www.linkedin.com/in/ricardo-amiel-acu%C3%B1a-villogas-215960318/" },
   { icon: "{ }", title: "GitHub", sub: "github.com/ricardoamiel", desc: { en: "Code, experiments & open source.", es: "Código, experimentos y open source." }, url: "https://github.com/ricardoamiel" },
   { icon: "iD", title: "ORCID", sub: "0009-0005-7543-2232", desc: { en: "Verified research identity.", es: "Identidad de investigación verificada." }, url: "https://orcid.org/0009-0005-7543-2232" },
-  { icon: "DOI", title: "Published Paper", sub: "VISAPP 2026 · SCITEPRESS", desc: { en: "Multi-Temporal Building Change Detection with Rank-Augmented Linear Attention.", es: "Detección de cambios edilicios multitemporal con atención lineal aumentada por rango." }, url: "https://doi.org/10.5220/0014624000004084" },
+  { icon: "GS", title: "Publications", sub: "Google Scholar", desc: { en: "VISAPP 2026, Springer CCIS and IEEE VIS 2026.", es: "VISAPP 2026, Springer CCIS e IEEE VIS 2026." }, url: "https://scholar.google.com/citations?user=ozkn9qYAAAAJ&hl=en" },
   { icon: "@", title: "Email", sub: "ricardo.acuna@utec.edu.pe", desc: { en: "The fastest way to reach me.", es: "La forma más rápida de contactarme." }, url: "mailto:ricardo.acuna@utec.edu.pe" },
   { icon: "PDF", title: "Full CV", sub: "My CV", desc: { en: "The traditional résumé, for the record.", es: "El currículum tradicional, para el registro." }, url: "https://drive.google.com/file/d/1W7_VvyvpqaRg9RkZeUBAe8K6XPxC7GIc/view?usp=sharing" },
 ];
@@ -208,9 +211,9 @@ export const LINKS = [
 /* Publication tree (P1–P4 from cv.tex) for the pub-tree visualization */
 export const PUBLICATIONS = [
   { id: "P1", status: "published", title: { en: "Multi-Temporal Building Change Detection", es: "Detección de cambios edilicios multitemporal" }, venue: "VISAPP 2026" },
-  { id: "P2", status: "progress", title: { en: "Crime Hotspots via Visual Perception", es: "Zonas de crimen vía percepción visual" }, venue: "IEEE Sibgrapi" },
-  { id: "P3", status: "progress", title: { en: "PeruSafe Benchmark Dataset", es: "Dataset PeruSafe" }, venue: "Open benchmark" },
-  { id: "P4", status: "progress", title: { en: "GiniaCAM Triple-Conditioning", es: "GiniaCAM triple condicionamiento" }, venue: "Contingent" },
+  { id: "P2", status: "published", title: { en: "Scaling Multi-Temporal Building Change Detection (extended benchmark)", es: "Escalando la detección de cambios edilicios multitemporal (benchmark extendido)" }, venue: "Springer CCIS" },
+  { id: "P3", status: "published", title: { en: "FINO — a visual analytics system (VAST Challenge)", es: "FINO — un sistema de analítica visual (VAST Challenge)" }, venue: "IEEE VIS 2026" },
+  { id: "P4", status: "progress", title: { en: "Ongoing work in computer vision & biomedical AI", es: "Trabajo en curso en visión computacional e IA biomédica" }, venue: "In progress" },
 ];
 
 /* Skill constellation (hero background) — from cv.tex Skills */
@@ -223,5 +226,7 @@ export const SKILLS = [
   { name: "A/B Testing", group: 2, w: 1.8 }, { name: "ETL", group: 2, w: 1.6 },
   { name: "Docker", group: 2, w: 1.5 }, { name: "AWS", group: 2, w: 1.4 }, { name: "GCP", group: 2, w: 1.4 },
   { name: "Optimization", group: 1, w: 1.8 }, { name: "Guitar", group: 3, w: 1.6 },
+  { name: "Biomedical AI", group: 1, w: 2.2 }, { name: "Visual Analytics", group: 1, w: 2 },
+  { name: "D3.js", group: 0, w: 1.5 }, { name: "Hiking", group: 3, w: 1.4 },
   { name: "Teaching", group: 3, w: 2 }, { name: "Mathematics", group: 3, w: 2.4 },
 ];

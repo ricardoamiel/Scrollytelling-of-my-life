@@ -2,7 +2,7 @@
 
 ## Prólogo
 
-Soy un joven de 21 años proveniente de Abancay, Apurímac. Mi historia comienza en un constante ir y venir entre Abancay y Lima, dos mundos que moldearon mi forma de ver la vida desde muy temprano.
+Soy un joven de 21 años, egresado de Ciencia de Datos, proveniente de Abancay, Apurímac. Mi historia comienza en un constante ir y venir entre Abancay y Lima, dos mundos que moldearon mi forma de ver la vida desde muy temprano.
 
 ---
 
@@ -54,6 +54,8 @@ Ese momento reactivó un sueño de infancia: ser una estrella de rock.
 
 Aprendí guitarra por cuenta propia y, con el tiempo, formé una banda con amigos de la universidad.
 
+Cuando no estoy en un escenario, seguramente estoy subiendo algún cerro.
+
 ---
 
 ## Primeros pasos hacia la universidad
@@ -84,6 +86,14 @@ Ahí entendí que mi verdadero interés no era solo aprender, sino entender cóm
 
 ---
 
+## Notary OS — Primera experiencia en startup
+
+Mi primera experiencia en una startup fue como Data Intern en Notary OS.
+
+Fue mi primer contacto con un entorno altamente dinámico, donde la velocidad de ejecución y la adaptabilidad eran esenciales.
+
+---
+
 ## 2025 — El año en que dejé de tener miedo
 
 2025 fue el año en el que decidí dejar de tener miedo.
@@ -91,14 +101,6 @@ Ahí entendí que mi verdadero interés no era solo aprender, sino entender cóm
 También fue el año en el que viví solo por primera vez, tras compartir departamento con mi gran amigo Ryutaro Fukuda.
 
 Aprendí que crecer no es solo académico o profesional: también es aprender a sostenerse a uno mismo.
-
----
-
-## Notary OS — Primera experiencia en startup
-
-Mi primera experiencia en una startup fue como Data Intern en Notary OS.
-
-Fue mi primer contacto con un entorno altamente dinámico, donde la velocidad de ejecución y la adaptabilidad eran esenciales.
 
 ---
 
@@ -123,6 +125,8 @@ Ahí descubrí algo importante: la investigación no es solo aplicar modelos, si
 Participé en mis primeros hackathons: Disrupton, Datafest y EnergIA.
 
 Cada uno fue una lección de colaboración, presión y aprendizaje acelerado.
+
+Luego llegaron un 3.er puesto en Datafest 2026 y Cal Hacks 13.0.
 
 ---
 
@@ -163,13 +167,11 @@ También participé en un workshop de matemáticas aplicadas en industria.
 
 ---
 
-## Publicación científica
+## Publicaciones científicas
 
-Uno de los hitos más importantes de mi carrera fue la publicación del paper:
+Uno de los hitos más importantes de mi carrera fue presentar mi primer paper como primer autor en VISAPP 2026, en España.
 
-“Efficient Multi-Temporal Building Change Detection with Reduced-Rank Linear Attention”
-
-Presentado en VISAPP 2026 en España y posteriormente invitado a journal.
+Luego llegó su versión extendida en Springer CCIS, y nuestro trabajo en analítica visual llegó al IEEE VIS 2026 VAST Challenge.
 
 ---
 
@@ -189,18 +191,29 @@ A veces, las puertas no se cierran completamente. Solo cambian de forma.
 
 ---
 
+## Misti AI — Visión computacional en el mundo real
+
+Me uní a Misti AI como AI & Computer Vision Engineer.
+
+Ahí construyo sistemas de visión que salen del laboratorio y corren sobre cámaras reales, donde lo que importa es la seguridad.
+
+---
+
 ## Docencia universitaria actual y research
 
-Actualmente me desempeño como:
+Hoy me desempeño como:
 
-- Teaching Assistant en Computer Vision
-- Investigador en 3 líneas de research activas
+- Asistente de investigación en UTEC
+- Teaching Assistant en Machine Learning y en Computer Vision
+- Investigador en tres líneas: visión computacional, IA biomédica y analítica visual
 
 ---
 
 ## Reconocimientos
 
-He sido reconocido en el cuadro de honor (Dean’s List) en Ciencia de Datos por desempeño académico.
+He sido reconocido en el cuadro de honor (Dean’s List) en Ciencia de Datos, ocupando el 2.º puesto de 125 durante dos años consecutivos.
+
+En 2026 culminé mi carrera de Ciencia de Datos en UTEC.
 
 ---
 

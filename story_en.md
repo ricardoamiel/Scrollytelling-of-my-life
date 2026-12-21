@@ -2,7 +2,7 @@
 
 ## Prologue
 
-I am a 21-year-old student from Abancay, Apurímac, Peru.
+I am a 21-year-old Data Science graduate from Abancay, Apurímac, Peru.
 
 My life began in constant movement between Abancay and Lima—two environments that shaped how I understand learning and growth.
 
@@ -55,6 +55,8 @@ During my parents’ wedding, I saw my uncle perform with his band.
 That moment revived a childhood dream: becoming a rock musician.
 
 I learned guitar on my own and eventually formed a band with friends from university.
+
+When I'm not on stage, I'm usually hiking up a mountain somewhere.
 
 ---
 
@@ -124,6 +126,8 @@ I participated in my first hackathons: Disrupton, Datafest, and EnergIA.
 
 Each one taught me collaboration, pressure, and rapid learning.
 
+Later came a 3rd place at Datafest 2026 and Cal Hacks 13.0.
+
 ---
 
 ## Applied research — World Models
@@ -163,13 +167,11 @@ I also participated in an applied mathematics industry workshop.
 
 ---
 
-## Scientific publication
+## Scientific publications
 
-One of the most important milestones of my life was publishing:
+One of the most important milestones of my life was presenting my first paper as first author at VISAPP 2026 in Spain.
 
-“Efficient Multi-Temporal Building Change Detection with Reduced-Rank Linear Attention”
-
-Presented at VISAPP 2026 in Spain and later invited to journal publication.
+Its extended version followed in Springer CCIS, and our visual analytics work reached the IEEE VIS 2026 VAST Challenge.
 
 ---
 
@@ -189,18 +191,29 @@ Sometimes doors do not close completely—they simply change shape.
 
 ---
 
+## Misti AI — Computer vision in the real world
+
+I joined Misti AI as an AI & Computer Vision Engineer.
+
+There, I build vision systems that leave the lab and run on real cameras, where safety is what matters.
+
+---
+
 ## Current work — Teaching and research
 
-Currently, I am:
+Today, I am:
 
-- A Teaching Assistant in Computer Vision
-- Conducting research in 3 active research lines
+- A Research Assistant at UTEC
+- A Teaching Assistant in Machine Learning and in Computer Vision
+- Working across three research lines: computer vision, biomedical AI and visual analytics
 
 ---
 
 ## Recognition
 
-I was recognized on the Dean’s List for Academic Excellence in Data Science.
+I was recognized on the Dean’s List for Academic Excellence in Data Science, ranking 2nd of 125 for two consecutive years.
+
+In 2026, I completed my degree in Data Science at UTEC.
 
 ---
 
