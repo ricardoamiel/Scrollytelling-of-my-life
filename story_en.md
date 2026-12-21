@@ -213,7 +213,7 @@ Today, I am:
 
 I was recognized on the Dean’s List for Academic Excellence in Data Science, ranking 2nd of 125 for two consecutive years.
 
-In 2026, I completed my degree in Data Science at UTEC.
+In 2026, I finished my Data Science studies at UTEC.
 
 ---
 
